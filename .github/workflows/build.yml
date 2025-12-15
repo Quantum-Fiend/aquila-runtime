@@ -1,0 +1,36 @@
+name: Build Aquila
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build:
+    name: Build and Test
+    runs-on: macos-latest
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Install Rust
+      uses: actions-rs/toolchain@v1
+      with:
+        toolchain: stable
+        override: true
+
+    - name: Build Rust Core
+      run: |
+        cd aquila-core
+        cargo build --release
+        cargo test
+
+    - name: Build Swift Package
+      run: |
+        cd aquila-swift
+        swift build -v
+        swift test -v

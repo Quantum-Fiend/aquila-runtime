@@ -1,0 +1,4 @@
+module CAquila {
+    header "aquila.h"
+    export *
+}

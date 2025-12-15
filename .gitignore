@@ -1,0 +1,22 @@
+# Rust
+target/
+**/*.rs.bk
+
+# Swift
+.build/
+.swiftpm/
+Package.resolved
+
+# System
+.DS_Store
+Thumbs.db
+
+# VSCode
+.vscode/
+
+# Aquila
+*.lib
+*.a
+*.dll
+*.dylib
+*.pdb
